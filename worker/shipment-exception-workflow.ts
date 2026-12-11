@@ -53,7 +53,6 @@ export class ShipmentExceptionWorkflow extends WorkflowEntrypoint<
 		const policy = policyFor(exceptionCode);
 
 		await step.do("open case", async () => {
-			// Hook point: persist the case to D1 here.
 			console.log(
 				JSON.stringify({
 					event: "case_opened",
@@ -81,7 +80,6 @@ export class ShipmentExceptionWorkflow extends WorkflowEntrypoint<
 				);
 
 				await step.do("close case", async () => {
-					// Hook point: mark the case closed in D1 here.
 					console.log(
 						JSON.stringify({
 							event: "case_resolved",
@@ -110,7 +108,6 @@ export class ShipmentExceptionWorkflow extends WorkflowEntrypoint<
 			const owner = ownerAt(policy, escalations);
 
 			await step.do(`escalate to level ${escalations}`, async () => {
-				// Hook point: notify the new owner (email, Slack, queue) here.
 				console.log(
 					JSON.stringify({
 						event: "case_escalated",
@@ -124,7 +121,6 @@ export class ShipmentExceptionWorkflow extends WorkflowEntrypoint<
 		}
 
 		await step.do("hand off unresolved", async () => {
-			// Hook point: flag the case for manual handling in D1 here.
 			console.log(
 				JSON.stringify({
 					event: "case_unresolved",
