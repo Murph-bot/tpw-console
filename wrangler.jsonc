@@ -27,5 +27,6 @@
 			"deleted_classes": ["WorkflowStatusDO"]
 		}
 	],
-	"upload_source_maps": true
+	"upload_source_maps": true,
+	"previews": {}
 }
